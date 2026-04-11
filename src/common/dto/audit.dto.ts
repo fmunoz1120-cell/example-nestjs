@@ -6,7 +6,7 @@ export class CommonDto {
   status?: number;
 
   @IsUUID()
-  creation_user: string;
+  creation_user!: string;
 
   @IsOptional()
   @IsUUID()

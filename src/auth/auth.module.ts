@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
 import { JwtModule } from "@nestjs/jwt/dist/jwt.module";
-import { UsersModule } from "src/users/users.module";
+import { UsersModule } from "../users/users.module";
 import { AuthService } from "./auth.service";
 import { AuthController } from "./auth.controller";
 import { ConfigService } from "@nestjs/config/dist/config.service";
