@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { Person } from './entity/person.entity';
 import { CreatePersonDto } from './dto/create-person.dto';
-import { User } from 'src/users/entity/user.entity';
+import { User } from '../users/entity/user.entity';
 
 @Injectable()
 export class PersonsService {

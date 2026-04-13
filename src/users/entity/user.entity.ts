@@ -1,19 +1,19 @@
-import { AuditEntity } from 'src/common/entity/audit.entity';
+import { AuditEntity } from '../../common/entity/audit.entity';
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany, OneToOne, BeforeInsert, BeforeUpdate } from 'typeorm';
-import { Person } from 'src/persons/entity/person.entity';
+import { Person } from '../../persons/entity/person.entity';
 import { UserRol } from './user-rol.entity';
 import * as bcrypt from 'bcrypt';
 
 @Entity('USER')
 export class User extends AuditEntity {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ length: 50, unique: true })
-  username: string;
+  username!: string;
 
   @Column({ type: 'text', select: false })
-  password: string;
+  password!: string;
 
   @OneToOne(() => Person, (person) => person.user)
   person?: Person;

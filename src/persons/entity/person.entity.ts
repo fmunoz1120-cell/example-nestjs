@@ -1,25 +1,25 @@
-import { AuditEntity } from 'src/common/entity/audit.entity';
+import { AuditEntity } from '../../common/entity/audit.entity';
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, JoinColumn, OneToOne } from 'typeorm';
-import { User } from 'src/users/entity/user.entity';
+import { User } from '../../users/entity/user.entity';
 import { PersonWorkareaHistory } from './person-workarea-history.entity';
-import { WorkArea } from 'src/workarea/workarea.entity';
+import { WorkArea } from '../..//workarea/workarea.entity';
 
 @Entity('PERSON')
 export class Person extends AuditEntity {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ length: 20, unique: true })
-  document: string;
+  document!: string;
 
   @Column({ length: 100 })
-  first_name: string;
+  first_name!: string;
 
   @Column({ length: 100 })
-  last_name: string;
+  last_name!: string;
 
   @Column({ length: 150, unique: true })
-  email: string;
+  email! : string;
 
   @Column({ type: 'uuid', nullable: true })
   user_id?: string;

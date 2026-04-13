@@ -1,17 +1,17 @@
-import { AuditEntity } from 'src/common/entity/audit.entity';
+import { AuditEntity } from '../common/entity/audit.entity';
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Person } from 'src/persons/entity/person.entity';
+import { Person } from '../persons/entity/person.entity';
 
 @Entity('WORKAREA')
 export class WorkArea extends AuditEntity {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ type: 'smallint' })
-  code: number;
+  code!: number;
 
   @Column({ length: 100 })
-  name: string;
+  name!: string;
   
   @Column({ type: 'text', nullable: true })
   description?: string;

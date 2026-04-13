@@ -1,6 +1,6 @@
-import { CommonDto } from "src/common/dto/audit.dto";
+import { CommonDto } from "../../common/dto/audit.dto";
 
 export class CreateRolDto extends CommonDto {
-  name: string;
+  name!: string;
   description?: string;
 }
