@@ -48,7 +48,17 @@ export class AuthGuard implements CanActivate {
   }
 
   private extractTokenFromHeader(request: Request): string | undefined {
-    const [type, token] = request.headers.authorization?.split(' ') ?? [];
-    return type === 'Bearer' ? token : undefined;
+    // Primero intentar obtener el token del header Authorization
+    const authHeader = request.headers.authorization;
+    if (authHeader) {
+      const [type, token] = authHeader.split(' ') ?? [];
+      if (type === 'Bearer' && token) {
+        return token;
+      }
+    }
+
+    // Si no está en el header, intentar obtenerlo de la cookie
+    const tokenFromCookie = request.cookies?.access_token;
+    return tokenFromCookie;
   }
 }

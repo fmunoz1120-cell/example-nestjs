@@ -2,9 +2,14 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { TypeOrmExceptionFilter } from './filters/typeorm-exception.filter';
 import { ValidationPipe } from '@nestjs/common/pipes/validation.pipe';
+import cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  
+  // Middleware para parsear cookies
+  app.use(cookieParser());
+  
   // Registro global del filtro
   app.useGlobalFilters(new TypeOrmExceptionFilter());
   app.useGlobalPipes(new ValidationPipe({
@@ -12,9 +17,9 @@ async function bootstrap() {
       forbidNonWhitelisted: true, // Lanza error si hay campos extra
       transform: true, // Convierte los datos al tipo del DTO
     }));
-    // Habilita CORS para que Next.js pueda comunicarse
+  // Habilita CORS para que el frontend pueda comunicarse
   app.enableCors({
-    origin: 'http://localhost:3000', // URL de tu Next.js
+    origin: process.env.URL_FRONTEND || 'http://localhost:3000',
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
