@@ -18,7 +18,7 @@
 ## Environment
 
 - `.env` is gitignored — copy from `.env` example or create manually for local dev
-- DB: PostgreSQL via TypeORM (`synchronize: false`, no auto schema sync)
+- DB: PostgreSQL via TypeORM (`synchronize: false`, no se sincroniza automáticamente)
 - Default port: `3001` (not 3000)
 - CORS origin: `URL_FRONTEND` env var (default `http://localhost:3000`)
 
