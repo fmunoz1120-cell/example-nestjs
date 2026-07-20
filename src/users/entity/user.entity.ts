@@ -1,5 +1,13 @@
 import { AuditEntity } from '../../common/entity/audit.entity';
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany, OneToOne, BeforeInsert, BeforeUpdate } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
+  OneToOne,
+  BeforeInsert,
+  BeforeUpdate,
+} from 'typeorm';
 import { Person } from '../../persons/entity/person.entity';
 import { UserRol } from './user-rol.entity';
 import * as bcrypt from 'bcrypt';
@@ -28,6 +36,6 @@ export class User extends AuditEntity {
     if (this.password) {
       const salt = await bcrypt.genSalt(10); // Genera la semilla
       this.password = await bcrypt.hash(this.password, salt); // Genera el hash
-    } 
+    }
   }
 }

@@ -18,5 +18,4 @@ export class UserRol extends AuditEntity {
   @ManyToOne(() => Rol, (rol) => rol.user_rols)
   @JoinColumn({ name: 'rol_id' })
   rol!: Rol;
-
 }

@@ -1,5 +1,11 @@
 import { AuditEntity } from '../../common/entity/audit.entity';
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { Person } from './person.entity';
 import { WorkArea } from '../../workarea/workarea.entity';
 

@@ -5,13 +5,13 @@
 export const DB_COLUMN_TRANSLATIONS: Record<string, Record<string, string>> = {
   // Entidad Usuario
   USER: {
-    username: 'nombre de usuario'
+    username: 'nombre de usuario',
   },
   PERSON: {
     // Entidad Persona
     document: 'documento de identidad',
-    email: 'correo electrónico'
-  }
+    email: 'correo electrónico',
+  },
 };
 
 /**

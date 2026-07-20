@@ -13,7 +13,8 @@ import { Reflector } from '@nestjs/core/services/reflector.service';
 export class AuthGuard implements CanActivate {
   constructor(
     private jwtService: JwtService,
-    private reflector: Reflector,) {}
+    private reflector: Reflector,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     // 1. Verificar si la ruta es pública
@@ -21,14 +22,16 @@ export class AuthGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ]);
-    
+
     if (isPublic) return true;
     // 2. Extraer el token del header Authorization
     const request = context.switchToHttp().getRequest();
     const token = this.extractTokenFromHeader(request);
 
     if (!token) {
-      throw new UnauthorizedException('No se encontró un token de autenticación');
+      throw new UnauthorizedException(
+        'No se encontró un token de autenticación',
+      );
     }
 
     try {

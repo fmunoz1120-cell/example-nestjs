@@ -1,4 +1,4 @@
-import { IsNumber, IsOptional, IsString, IsUUID } from "class-validator";
+import { IsNumber, IsOptional, IsString, IsUUID } from 'class-validator';
 
 export class CommonDto {
   @IsOptional()
@@ -12,11 +12,11 @@ export class CommonDto {
   @IsUUID()
   modification_user?: string;
 
-/*   @IsOptional()
+  /*   @IsOptional()
   @IsString()
   creation_date?: Timestamp; */
-  
-/*   @IsOptional()
+
+  /*   @IsOptional()
   @IsString()
   modification_date?: string; */
 }

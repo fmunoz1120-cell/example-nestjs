@@ -1,4 +1,9 @@
-import { ArgumentsHost, Catch, ExceptionFilter, HttpStatus } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  HttpStatus,
+} from '@nestjs/common';
 import { QueryFailedError } from 'typeorm';
 import { Response } from 'express';
 import { translateColumn } from '../common/constants/db-dictionary';
@@ -29,11 +34,11 @@ export class TypeOrmExceptionFilter implements ExceptionFilter {
 
         if (match) {
           // match[1] puede ser "email" o "sucursalId, codigoProducto"
-          const campos = match[1].split(',').map(c => {
+          const campos = match[1].split(',').map((c) => {
             const colClean = c.trim();
             return translateColumn(tableName, colClean);
           });
-          const valores = match[2].split(',').map(v => v.trim());
+          const valores = match[2].split(',').map((v) => v.trim());
 
           if (campos.length > 1) {
             // Caso de clave compuesta
@@ -43,7 +48,8 @@ export class TypeOrmExceptionFilter implements ExceptionFilter {
             customMessage = `El valor '${valores[0]}' ya está en uso para el campo '${campos[0]}'`;
           }
         } else {
-          customMessage = 'Registro duplicado: la combinación de datos ya existe.';
+          customMessage =
+            'Registro duplicado: la combinación de datos ya existe.';
         }
         break;
       case '23503': // Foreign key violation

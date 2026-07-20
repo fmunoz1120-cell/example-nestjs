@@ -1,4 +1,12 @@
-import { Controller, Post, Body, HttpCode, HttpStatus, UnauthorizedException, Res } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  HttpCode,
+  HttpStatus,
+  UnauthorizedException,
+  Res,
+} from '@nestjs/common';
 import type { Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
@@ -7,19 +15,19 @@ import { Public } from './decorators/public.decorator';
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
-  
+
   @Public() // Marca esta ruta como pública, sin necesidad de autenticación
   @HttpCode(HttpStatus.OK) // Cambia el status de 201 a 200
   @Post('login') // Ruta final: POST /auth/login
   async login(@Body() loginDto: LoginDto, @Res() res: Response) {
     try {
       const { access_token, user } = await this.authService.login(loginDto);
-      
+
       // Establecer el token en una cookie httpOnly
       res.cookie('access_token', access_token, {
-        httpOnly: true,      // No accesible desde JavaScript (previene XSS)
+        httpOnly: true, // No accesible desde JavaScript (previene XSS)
         secure: process.env.NODE_ENV === 'production', // Solo HTTPS en producción
-        sameSite: 'strict',  // CSRF protection
+        sameSite: 'strict', // CSRF protection
         maxAge: 1 * 60 * 60 * 1000, // 1 hora
         path: '/',
       });
@@ -54,5 +62,4 @@ export class AuthController {
       message: 'Logout exitoso',
     });
   }
-
 }

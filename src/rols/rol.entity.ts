@@ -15,5 +15,4 @@ export class Rol extends AuditEntity {
 
   @OneToMany(() => UserRol, (userRol) => userRol.rol)
   user_rols?: UserRol[];
-
 }

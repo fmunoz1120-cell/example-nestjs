@@ -30,22 +30,24 @@ export class UsersService {
     });
 
     if (!user) {
-      throw new NotFoundException(`Usuario con username '${username}' no encontrado`);
+      throw new NotFoundException(
+        `Usuario con username '${username}' no encontrado`,
+      );
     }
 
     return user;
   }
-  
+
   create(dto: CreateUserDto) {
     const u = this.repo.create(dto as any);
     return this.repo.save(u);
   }
 
   async update(id: string, dto: Partial<CreateUserDto>) {
-    // No necesitas try/catch aquí. 
+    // No necesitas try/catch aquí.
     // Si findOne falla, Nest lanza 404.
     // Si save falla por duplicado, el Filtro lanza 409.
-    
+
     const user = await this.findById(id);
     Object.assign(user, dto);
     return await this.repo.save(user);

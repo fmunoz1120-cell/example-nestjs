@@ -1,5 +1,5 @@
-import { IsNotEmpty, IsString } from "class-validator";
-import { CommonDto } from "../../common/dto/audit.dto";
+import { IsNotEmpty, IsString } from 'class-validator';
+import { CommonDto } from '../../common/dto/audit.dto';
 
 export class CreateUserDto extends CommonDto {
   @IsString()

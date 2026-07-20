@@ -1,8 +1,17 @@
 import { AuditEntity } from '../../common/entity/audit.entity';
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, JoinColumn, OneToOne } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  OneToMany,
+  JoinColumn,
+  OneToOne,
+} from 'typeorm';
 import { User } from '../../users/entity/user.entity';
 import { PersonWorkareaHistory } from './person-workarea-history.entity';
 import { WorkArea } from '../..//workarea/workarea.entity';
+import { CatalogValue } from '../../catalogs/entity/catalog-value.entity';
 
 @Entity('PERSON')
 export class Person extends AuditEntity {
@@ -19,12 +28,15 @@ export class Person extends AuditEntity {
   last_name!: string;
 
   @Column({ length: 150, unique: true })
-  email! : string;
+  email!: string;
 
   @Column({ type: 'uuid', nullable: true })
   user_id?: string;
 
-  @Column({nullable: true })
+  @Column({ type: 'uuid', nullable: true })
+  gender_id?: string;
+
+  @Column({ nullable: true })
   birth_date?: Date;
 
   @OneToOne(() => User, (user) => user.person, { nullable: true })
@@ -37,4 +49,8 @@ export class Person extends AuditEntity {
   @ManyToOne(() => WorkArea, (workarea) => workarea.persons, { nullable: true })
   @JoinColumn({ name: 'workarea_id' })
   workArea?: WorkArea;
+
+  @ManyToOne(() => CatalogValue, { nullable: true })
+  @JoinColumn({ name: 'gender_id' })
+  gender?: CatalogValue;
 }

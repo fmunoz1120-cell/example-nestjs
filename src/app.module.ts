@@ -8,6 +8,7 @@ import { WorkareaModule } from './workarea/workarea.module';
 import { RolsModule } from './rols/rols.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
+import { CatalogsModule } from './catalogs/catalogs.module';
 import { AuthGuard } from './auth/guards/auth.guard';
 import { APP_GUARD } from '@nestjs/core/constants';
 
@@ -27,7 +28,7 @@ import { APP_GUARD } from '@nestjs/core/constants';
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: false,
         logging: process.env.NODE_ENV === 'development',
-        logger: 'advanced-console'
+        logger: 'advanced-console',
       }),
     }),
     UsersModule,
@@ -35,11 +36,15 @@ import { APP_GUARD } from '@nestjs/core/constants';
     WorkareaModule,
     RolsModule,
     AuthModule,
+    CatalogsModule,
   ],
   controllers: [AppController],
-  providers: [AppService, {
-    provide: APP_GUARD,
-    useClass: AuthGuard,
-  }]
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    },
+  ],
 })
-export class AppModule { }
+export class AppModule {}

@@ -12,11 +12,10 @@ export class WorkArea extends AuditEntity {
 
   @Column({ length: 100 })
   name!: string;
-  
+
   @Column({ type: 'text', nullable: true })
   description?: string;
 
   @OneToMany(() => Person, (person) => person.workArea)
   persons?: Person[];
-
 }
